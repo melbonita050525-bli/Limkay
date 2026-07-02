@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limkay | Calculadora de Finiquito Profesional</title>
+    <!-- Fuente confiable y moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1e3a8a; /* Azul corporativo/confiable */
+            --primary-hover: #1d4ed8;
+            --secondary-color: #10b981; /* Verde para resultados positivos */
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --bg-body: #f3f4f6;
+            --bg-card: #ffffff;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: var(--bg-card);
+            max-width: 650px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header h1 span {
+            color: var(--secondary-color);
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+
+        .btn-calculate {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .btn-calculate:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Sección de Resultados */
+        .results-box {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 2px dashed var(--border-color);
+            display: none; /* Se activa con JS */
+        }
+
+        .results-box h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--primary-color);
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 15px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .result-row.total {
+            border-bottom: none;
+            background-color: rgba(16, 185, 129, 0.1);
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 16px;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary-color);
+        }
+
+        .result-row.total .value {
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Limkay<span>.</span></h1>
+        <p>Calculadora Profesional de Finiquito (México)</p>
+    </div>
+
+    <form id="finiquitoForm">
+        <div class="form-group">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" placeholder="Ej. Juan Pérez" required>
+        </div>
+
+        <div class="form-group">
+            <label for="fechaIngreso">Fecha de ingreso</label>
+            <input type="date" id="fechaIngreso" required>
+        </div>
+
+        <div class="form-group">
+            <label for="fechaSalida">Fecha de salida</label>
+            <input type="date" id="fechaSalida" required>
+        </div>
+
+        <div class="form-group">
+            <label for="salarioMensual">Salario mensual bruto ($)</label>
+            <input type="number" id="salarioMensual" placeholder="Ej. 15000" min="1" required>
+        </div>
+
+        <div class="form-group">
+            <label for="vacacionesPendientes">Vacaciones pendientes del periodo anterior (Opcional)</label>
+            <input type="number" id="vacacionesPendientes" placeholder="Ej. 5" min="0">
+        </div>
+
+        <button type="button" class="btn-calculate" onclick="calcularFiniquito()">Calcular Finiquito</button>
+    </form>
+
+    <!-- Contenedor de Resultados -->
+    <div class="results-box" id="resultsBox">
+        <h2 id="saludoUsuario">Estimado(a) Usuario:</h2>
+        
+        <div class="result-row">
+            <span>Aguinaldo Proporcional:</span>
+            <span class="value" id="resAguinaldo">$0.00</span>
+        </div>
+        <div class="result-row">
+            <span>Vacaciones Proporcionales (Año en curso):</span>
+            <span class="value" id="resVacacionesProporcionales">$0.00</span>
+        </div>
+        <div class="result-row">
+            <span>Vacaciones Pendientes (Años anteriores):</span>
+            <span class="value" id="resVacacionesPendientes">$0.00</span>
+        </div>
+        <div class="result-row">
+            <span>Prima Vacacional (25%):</span>
+            <span class="value" id="resPrima">$0.00</span>
+        </div>
+        
+        <div class="result-row total">
+            <span>Total Finiquito Estimado:</span>
+            <span class="value" id="resTotal">$0.00</span>
+        </div>
+    </div>
+</div>
+
+<script>
+function calcularFiniquito() {
+    // 1. Obtener valores de los inputs
+    const nombre = document.getElementById('nombre').value;
+    const fIngreso = new Date(document.getElementById('fechaIngreso').value);
+    const fSalida = new Date(document.getElementById('fechaSalida').value);
+    const salarioMensual = parseFloat(document.getElementById('salarioMensual').value);
+    const vacPendientesDias = parseInt(document.getElementById('vacacionesPendientes').value) || 0;
+
+    // Validación básica
+    if (!nombre || isNaN(fIngreso) || isNaN(fSalida) || isNaN(salarioMensual)) {
+        alert("Por favor, llena todos los campos obligatorios.");
+        return;
+    }
+
+    if (fSalida < fIngreso) {
+        alert("La fecha de salida no puede ser menor a la fecha de ingreso.");
+        return;
+    }
+
+    // 2. Cálculos base (LFT México estándar)
+    const salarioDiario = salarioMensual / 30;
+    
+    // Calcular días trabajados en el año en curso para el Aguinaldo
+    const inicioAnioCurso = new Date(fSalida.getFullYear(), 0, 1);
+    const baseInicioAguinaldo = fIngreso > inicioAnioCurso ? fIngreso : inicioAnioCurso;
+    const msPorDia = 24 * 60 * 60 * 1000;
+    
+    const diasTrabajadosAnio = Math.round((fSalida - baseInicioAguinaldo) / msPorDia) + 1;
+    const diasAguinaldoProporcional = (diasTrabajadosAnio * 15) / 365;
+    const montoAguinaldo = diasAguinaldoProporcional * salarioDiario;
+
+    // Calcular días proporcionales de vacaciones del año actual
+    // Buscamos el último aniversario laborado
+    let ultimoAniversario = new Date(fSalida.getFullYear(), fIngreso.getMonth(), fIngreso.getDate());
+    if (ultimoAniversario > fSalida) {
+        ultimoAniversario.setFullYear(ultimoAniversario.getFullYear() - 1);
+    }
+    
+    // Determinar cuántos años cumplió para saber cuántos días de vacaciones le corresponden según LFT
+    const antiguedadAnios = ultimoAniversario.getFullYear() - fIngreso.getFullYear();
+    
+    // Tabla de vacaciones LFT (Actualizada)
+    let diasVacacionesDerecho = 12; // Año 1
+    if (antiguedadAnios === 1) diasVacacionesDerecho = 14;
+    else if (antiguedadAnios === 2) diasVacacionesDerecho = 16;
+    else if (antiguedadAnios === 3) diasVacacionesDerecho = 18;
+    else if (antiguedadAnios === 4) diasVacacionesDerecho = 20;
+    else if (antiguedadAnios >= 5 && antiguedadAnios <= 9) diasVacacionesDerecho = 22;
+    else if (antiguedadAnios >= 10) diasVacacionesDerecho = 24;
+
+    const diasTranscurridosDesdeAniversario = Math.round((fSalida - ultimoAniversario) / msPorDia) + 1;
+    const diasVacacionesProporcionales = (diasTranscurridosDesdeAniversario * diasVacacionesDerecho) / 365;
+    
+    const montoVacacionesProporcionales = diasVacacionesProporcionales * salarioDiario;
+    const montoVacacionesPendientes = vacPendientesDias * salarioDiario;
+    
+    // Prima vacacional (25% sobre el total de vacaciones devengadas)
+    const montoPrimaVacacional = (montoVacacionesProporcionales + montoVacacionesPendientes) * 0.25;
+
+    // Total Finiquito
+    const totalFiniquito = montoAguinaldo + montoVacacionesProporcionales + montoVacacionesPendientes + montoPrimaVacacional;
+
+    // 3. Renderizar resultados en pantalla
+    document.getElementById('saludoUsuario').innerHTML = `Hola, <strong>${nombre}</strong>. Este es tu cálculo estimativo:`;
+    document.getElementById('resAguinaldo').innerText = `$${montoAguinaldo.toFixed(2)}`;
+    document.getElementById('resVacacionesProporcionales').innerText = `$${montoVacacionesProporcionales.toFixed(2)}`;
+    document.getElementById('resVacacionesPendientes').innerText = `$${montoVacacionesPendientes.toFixed(2)}`;
+    document.getElementById('resPrima').innerText = `$${montoPrimaVacacional.toFixed(2)}`;
+    document.getElementById('resTotal').innerText = `$${totalFiniquito.toFixed(2)}`;
+
+    // Mostrar el contenedor de resultados de forma atractiva
+    document.getElementById('resultsBox').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
