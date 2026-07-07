@@ -1,0 +1,390 @@
+:root {
+    --primary: #0f172a;       /* Azul Slate Corporativo Oscuro */
+    --primary-light: #1e293b;
+    --accent: #0284c7;        /* Azul Confiable de Tecnología */
+    --accent-hover: #0369a1;
+    --success: #10b981;       /* Verde para totales y éxitos */
+    --text-main: #334155;
+    --text-dark: #0f172a;
+    --bg-app: #f8fafc;
+    --bg-card: #ffffff;
+    --border: #e2e8f0;
+    --error: #ef4444;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 30px 15px;
+}
+
+.app-container {
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+/* Encabezado */
+.main-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.main-header .logo {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -1px;
+}
+
+.main-header .logo span {
+    color: var(--accent);
+}
+
+.main-header .subtitle {
+    font-size: 14px;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+/* Distribución en Grid Responsive */
+.content-grid {
+    display: table;
+    width: 100%;
+    border-spacing: 20px 0;
+}
+
+.card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 30px;
+    display: table-cell;
+    width: 50%;
+    vertical-align: top;
+}
+
+.card-header {
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 15px;
+}
+
+.card-header h2 {
+    font-size: 20px;
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.card-header h2 i {
+    color: var(--accent);
+    margin-right: 8px;
+}
+
+.card-header p {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+/* Formulario */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: table;
+    width: 100%;
+    border-spacing: 15px 0;
+    margin-left: -15px;
+    margin-right: -15px;
+}
+
+.form-row .form-group {
+    display: table-cell;
+    width: 50%;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+label span {
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text-dark);
+    background-color: #ffffff;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+.input-icon-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 600;
+    color: #64748b;
+}
+
+.input-icon-wrapper input {
+    padding-left: 30px;
+}
+
+/* Validaciones Visuales */
+.error-message {
+    color: var(--error);
+    font-size: 12px;
+    margin-top: 5px;
+    display: none;
+    font-weight: 500;
+}
+
+input.invalid {
+    border-color: var(--error);
+    background-color: #fef2f2;
+}
+
+/* Botonera */
+.action-buttons {
+    margin-top: 30px;
+}
+
+.btn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    margin-bottom: 10px;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-light);
+}
+
+.btn-secondary {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.btn-secondary:hover {
+    background-color: #e2e8f0;
+}
+
+.btn-accent {
+    background-color: var(--accent);
+    color: white;
+}
+
+.btn-accent:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+}
+
+.btn:disabled {
+    background-color: #e2e8f0;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* Estado Vacío de Resultados */
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: #94a3b8;
+}
+
+.empty-state i {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+/* Tarjeta de resultados activos */
+.card-header.highlight {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.badge {
+    background: rgba(2, 132, 199, 0.1);
+    color: var(--accent);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.info-summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    font-size: 13px;
+    border: 1px dashed var(--border);
+}
+
+/* Desglose de Fórmulas */
+.breakdown-item {
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 15px;
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 14px;
+}
+
+.item-value {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.item-procedure {
+    margin-top: 8px;
+    background: #fafafa;
+    padding: 10px;
+    border-left: 3px solid var(--accent);
+    font-size: 12px;
+    color: #4b5563;
+    line-height: 1.6;
+}
+
+.item-procedure div {
+    font-family: monospace;
+    font-size: 11px;
+    margin-top: 4px;
+    color: #0f172a;
+}
+
+/* Recuadro de Total de Finiquito Extra-Destacado */
+.total-box-wrapper {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    margin-top: 30px;
+    box-shadow: var(--shadow-lg);
+}
+
+.total-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    opacity: 0.8;
+}
+
+.total-amount {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 8px 0;
+    color: #38bdf8;
+}
+
+.legal-notice {
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+/* Ajustes Responsivos para Dispositivos Móviles */
+@media (max-width: 850px) {
+    .content-grid {
+        display: block;
+    }
+    .card {
+        display: block;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    .form-row {
+        display: block;
+        margin: 0;
+    }
+    .form-row .form-group {
+        display: block;
+        width: 100%;
+    }
+}
+
+/* Estilos de Impresión */
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+    .calculator-card, .main-header, .empty-state {
+        display: none !important;
+    }
+    .content-grid {
+        display: block;
+    }
+    .card.results-card {
+        display: block;
+        width: 100%;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+    }
+    .item-procedure {
+        background: #ffffff;
+        border-left: 2px solid #000;
+    }
+    .total-box-wrapper {
+        background: #f1f5f9;
+        color: #000;
+        border: 2px solid #000;
+    }
+    .total-amount {
+        color: #000;
+    }
+}
